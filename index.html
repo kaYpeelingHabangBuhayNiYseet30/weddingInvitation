@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KaYpeelingHabangBuhayNiYseet</title>
+  <link rel="icon" href="123.png" type="image/png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page-wrapper">
+  
+  <div class="book-container">
+    <div class="book">
+
+    <!-- PAGE 1 -->
+    <div class="page" style="background-image: url('1.png');"></div>
+
+    <!-- PAGE 2 (Your Name) -->
+    <div class="page" style="background-image: url('2.png');"></div>
+      
+    <!-- PAGE 3 -->
+    <div class="page" style="background-image: url('3.png');"></div>
+
+    <!-- PAGE 4 -->
+    <div class="page" style="background-image: url('4.png');"></div>
+
+    <!-- PAGE 5 (Your Message) -->
+    <div class="page" style="background-image: url('5.png');"></div>
+
+    <!-- PAGE 6 (Upload Pictures) -->
+    <div class="page" style="background-image: url('6.png');"></div>
+    
+ <!-- PAGE 8 -->
+    <div class="page" style="background-image: url('8.png');"></div></div>
+
+  <!-- Navigation -->
+ <div class="navigation">
+    <button id="prev" class="nav-btn">prev</button>
+    <button id="next" class="nav-btn">next</button>
+</div>
+  </div>
+
+  <div class="bottom-panel">
+    <div class="bottom-panel">
+
+  <h3 class="panel-title">Your Response</h3>
+
+  <input type="text" id="rsvp_name" class="input" placeholder="Enter your name" required>
+
+  <textarea id="rsvp_note" class="input" placeholder="Your message (optional)"></textarea>
+
+  <p class="label">Upload Pictures:</p>
+  <input type="file" id="rsvp_images" accept="image/*" multiple class="input">
+
+  <button type="button" class="send-btn" onclick="sendRSVP()">Send</button>
+
+  <p id="rsvp_status" class="status"></p>
+</div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+:root{
+  --bg: #cce7ff;
+  --btn-bg: rgba(0,0,0,0.32);
+  --btn-bg-hover: rgba(0,0,0,0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  padding:20px;
+  -webkit-font-smoothing:antialiased;
+}
+
+.book-container{
+  margin-top: 300px;
+  width:100%;
+  max-width:900px;
+  aspect-ratio:26/20;
+  perspective:3000px;
+  position:flex;
+}
+
+/* ---------------------------- */
+/*   FORM INPUTS INSIDE PAGES   */
+/* ---------------------------- */
+
+.page .content input[type="text"],
+.page .content textarea,
+.page .content input[type="file"] {
+  width: 100%;
+  padding: 1px;
+  border-radius: 10px;
+  border: 2px solid #ffffffaa;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 16px;
+  color: #4c86b6;
+  outline: none;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  backdrop-filter: blur(4px);
+}
+
+.page .content input[type="text"]:focus,
+.page .content textarea:focus {
+  border-color: #7cb7ec;
+  color: #4c86b6;
+  background: #ffffffdd;
+}
+
+/* Textarea */
+.page .content textarea {
+  resize: none;
+  min-height: 20px;
+  color: #4c86b6;
+}
+
+/* ---------------------------- */
+/*    STYLED BOTTOM CONTENT     */
+/* ---------------------------- */
+
+.bottom-panel {
+  width: 100%;
+  max-width: 700px;
+  margin: 40px auto 10px auto;
+  background: #ffffffdd;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.panel-title {
+  font-family: "Great Vibes", cursive;
+  font-size: 32px;
+  margin: 0 0 12px 0;
+  color: #4c86b6;
+}
+
+.bottom-panel .label {
+  margin: 10px 0 4px 0;
+  color: #4c86b6;
+  font-weight: 600;
+}
+
+.bottom-panel .input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #b6d5ef;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  margin-top: 10px;
+  color: #4c86b6;
+  outline: none;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.bottom-panel .input:focus {
+  border-color: #7cb7ec;
+  background: #ffffff;
+}
+
+.send-btn {
+  width: 100%;
+  padding: 12px;
+  background: #7cb7ec;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  margin-top: 18px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.send-btn:hover {
+  background: #5fa3da;
+}
+
+.status {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #4c86b6;
+}
+
+
+/* ---------------------------- */
+/*           SEND BUTTON        */
+/* ---------------------------- */
+
+.page .content .btn {
+  width: 100%;
+  padding: 7px;
+  background: #7cb7ec;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  margin-top: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+p{
+  color: #4c86b6;
+}
+
+.page .content .btn:hover {
+  background: #5fa3da;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.book{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style: preserve-3d;
+}
+
+.page{
+  position:absolute;
+  inset:0; /* top:0; right:0; bottom:0; left:0; */
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+  backface-visibility:hidden;
+  border-radius:10px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  background-size:cover;
+  background-position:center;
+}
+
+.page .content {
+  position: absolute;
+  bottom: 20px;
+  width: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.page .content input,
+.page .content textarea,
+.page .content button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.page .content p {
+  margin: 5px 0;
+}
+
+/* ensure button layer is clickable */
+.navigation{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  pointer-events:none; /* allow whole overlay but buttons override */
+}
+
+.nav-btn{
+  pointer-events:auto;
+  background:var(--btn-bg);
+  color:white;
+  border:none;
+  padding:10px 14px;
+  margin:10px;
+  border-radius:8px;
+  font-size:28px;
+  cursor:pointer;
+  transition: background 1s ease, opacity 1s ease;
+  user-select:none;
+}
+
+.nav-btn:active{ transform: translateY(1px) }
+.nav-btn:hover{ background:var(--btn-bg-hover) }
+
+/* disabled styling */
+.nav-btn[disabled]{
+  opacity:.45;
+  cursor:default;
+  background: rgba(0,0,0,0.18);
+}
+
+@media (max-width:600px){
+  .nav-btn{ font-size:20px; padding:8px 10px; margin:8px }
+  .book-container{ aspect-ratio:4/3 }
+}
+
+/* Force flipbook and form to stack vertically */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Make sure flipbook does NOT try to behave like inline element */
+.book-container {
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Make the form panel responsive too */
+.bottom-panel {
+  width: 100%;
+  max-width: 700px;
+  margin-top: 10px;
+}
+
+/* MOBILE FIXES */
+@media (max-width: 600px) {
+
+  .book-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .bottom-panel {
+    width: 92%;
+    margin-top: 15px;
+    padding: 18px;
+  }
+
+  .send-btn {
+    font-size: 16px;
+    padding: 10px;
+  }
+}
